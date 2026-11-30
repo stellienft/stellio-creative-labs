@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import AnimatedSection from '../components/AnimatedSection'
-import { BlogPostingSchema, BreadcrumbSchema } from '../components/JsonLd'
+import { BlogPostingSchema, BreadcrumbSchema, SeoMeta } from '../components/JsonLd'
 
 // Inline markdown: **bold**, *italic*, [text](url), bare URLs, `code`
 function renderInline(text) {
@@ -93,7 +93,36 @@ function ShareButtons({ title, slug }) {
   )
 }
 
+function PostVideo({ src, poster, autoPlay, className }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    v.muted = true
+    const p = v.play()
+    if (p && p.catch) p.catch(() => {})
+  }, [src])
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster || undefined}
+      autoPlay={autoPlay}
+      muted
+      loop
+      playsInline
+      controls
+      preload="metadata"
+      className={className}
+    />
+  )
+}
+
 export default function BlogPost() {
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    !!window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const { slug } = useParams()
   const [post, setPost] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -129,6 +158,13 @@ export default function BlogPost() {
   return (
     <div className="min-h-screen pt-[100px] pb-20 px-6">
       <div className="max-w-[700px] mx-auto">
+        <SeoMeta
+          title={`${post.title} | Stellio Creative Labs`}
+          description={post.excerpt || 'Practical AI and web guidance for Australian business owners, from Stellio Creative Labs in Brisbane.'}
+          canonical={`https://stellio.com.au/blog/${post.slug}`}
+          ogImage={post.cover_image}
+          ogType="article"
+        />
         <BlogPostingSchema
           title={post.title}
           description={post.excerpt}
@@ -157,7 +193,7 @@ export default function BlogPost() {
           {post.cover_image && <img src={post.cover_image} alt={post.title} className="w-full rounded-2xl mb-8 border border-white/[0.06]" />}
         </AnimatedSection>
 
-        <AnimatedSection delay={0.1}>
+        <AnimatedSection delay={0.1} amount={0}>
           <article className="prose prose-invert prose-[#A1A1AA] max-w-none text-[1.02rem] leading-[1.8]
             [&_h1]:font-[Satoshi] [&_h1]:text-[1.8rem] [&_h1]:font-700 [&_h1]:text-[#FAFAFA] [&_h1]:mt-10 [&_h1]:mb-4
             [&_h2]:font-[Satoshi] [&_h2]:text-[1.4rem] [&_h2]:font-700 [&_h2]:text-[#FAFAFA] [&_h2]:mt-8 [&_h2]:mb-3
@@ -183,6 +219,31 @@ export default function BlogPost() {
               if (line.startsWith('- ')) return <li key={i}>{renderInline(line.slice(2))}</li>
               if (/^\d+\.\s/.test(line)) return <li key={i}>{renderInline(line.replace(/^\d+\.\s/, ''))}</li>
               if (line.trim() === '') return null
+              // Media block: ![alt](url) or ![alt](video.mp4 "poster.jpg")
+              const media = line.trim().match(/^!\[([^\]]*)\]\(\s*([^)\s"]+)\s*(?:"([^"]*)")?\s*\)$/)
+              if (media) {
+                const [, alt, src, poster] = media
+                if (/\.(mp4|webm|mov)$/i.test(src)) {
+                  return (
+                    <PostVideo
+                      key={i}
+                      src={src}
+                      poster={poster}
+                      autoPlay={!prefersReducedMotion}
+                      className="w-full rounded-2xl my-6 border border-white/[0.06] bg-[#0B1220]"
+                    />
+                  )
+                }
+                return (
+                  <img
+                    key={i}
+                    src={src}
+                    alt={alt}
+                    loading="lazy"
+                    className="w-full rounded-2xl my-6 border border-white/[0.06]"
+                  />
+                )
+              }
               return <p key={i}>{renderInline(line)}</p>
             })}
           </article>

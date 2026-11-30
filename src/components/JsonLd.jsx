@@ -202,6 +202,12 @@ export function SeoMeta({ title, description, canonical, ogImage, ogType = 'webs
     el.setAttribute('content', content)
   }
   React.useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.__stellioSeo = { title, description, canonical, ogImage, ogType }
+    }
+    // Remember what the title was before this page overrode it (usually the
+    // site-wide default), so we can restore it the moment this page unmounts.
+    const prevTitle = document.title
     document.title = title
     setMeta('name', 'description', description)
     setMeta('property', 'og:title', title)
@@ -228,7 +234,18 @@ export function SeoMeta({ title, description, canonical, ogImage, ogType = 'webs
         setMeta('name', 'twitter:title', title)
       }
     }, 2000)
-    return () => clearTimeout(reapply)
+    return () => {
+      clearTimeout(reapply)
+      if (typeof window !== 'undefined') window.__stellioSeo = null
+      // Restore the pre-page title immediately on unmount so navigating away
+      // (e.g. auditing a site then clicking the logo home) never leaves this
+      // page's title stuck in the tab/search preview.
+      if (prevTitle) {
+        document.title = prevTitle
+        setMeta('property', 'og:title', prevTitle)
+        setMeta('name', 'twitter:title', prevTitle)
+      }
+    }
   }, [title, description, canonical, ogImage, ogType])
   return null
 }

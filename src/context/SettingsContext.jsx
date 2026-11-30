@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react'
+import { useLocation } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
 const SettingsContext = createContext({})
@@ -18,6 +19,7 @@ function setMeta(attr, key, value) {
 export function SettingsProvider({ children }) {
   const [settings, setSettings] = useState({})
   const [loading, setLoading] = useState(true)
+  const location = useLocation()
 
   const fetchSettings = useCallback(async () => {
     const { data, error } = await supabase.from('site_settings').select('key,value')
@@ -87,7 +89,32 @@ export function SettingsProvider({ children }) {
     if (typeof window !== 'undefined') {
       setMeta('property', 'og:url', window.location.origin)
     }
-  }, [settings.site_name, settings.tagline, settings.meta_description, settings.share_image_url, settings.favicon_url])
+
+    // A page-level override (SeoMeta) wins over the site-wide defaults above.
+    const ov = typeof window !== 'undefined' ? window.__stellioSeo : null
+    if (ov) {
+      if (ov.title) {
+        document.title = ov.title
+        setMeta('property', 'og:title', ov.title)
+        setMeta('name', 'twitter:title', ov.title)
+      }
+      if (ov.description) {
+        setMeta('name', 'description', ov.description)
+        setMeta('property', 'og:description', ov.description)
+        setMeta('name', 'twitter:description', ov.description)
+      }
+      if (ov.ogImage) {
+        setMeta('property', 'og:image', ov.ogImage)
+        setMeta('name', 'twitter:image', ov.ogImage)
+      }
+      if (ov.ogType) setMeta('property', 'og:type', ov.ogType)
+      if (ov.canonical) {
+        setMeta('property', 'og:url', ov.canonical)
+        const canon = document.querySelector('link[rel="canonical"]')
+        if (canon) canon.href = ov.canonical
+      }
+    }
+  }, [settings.site_name, settings.tagline, settings.meta_description, settings.share_image_url, settings.favicon_url, location.pathname])
 
   // Inject GTM
   useEffect(() => {
