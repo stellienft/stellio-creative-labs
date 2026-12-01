@@ -49,9 +49,12 @@ export default function Navbar() {
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="fixed top-4 left-0 right-0 z-50"
       >
+        {/* Mobile scrim: page content scrolling under the floating header fades out instead of colliding with the logo */}
+        <div className="md:hidden pointer-events-none absolute inset-x-0 -top-4 h-40"
+          style={{ background: 'linear-gradient(to bottom, #0A0A0A 0px, #0A0A0A 76px, rgba(10,10,10,0.92) 104px, rgba(10,10,10,0) 160px)' }} />
         <div className="max-w-[1160px] mx-auto px-6 flex items-center justify-between">
           {/* Brand */}
-          <Link to="/" className="relative group bg-[#0E0E0E]/75 backdrop-blur-xl border border-white/[0.07] rounded-full px-4 py-2">
+          <Link to="/" className="relative group bg-[#0E0E0E] md:bg-[#0E0E0E]/75 backdrop-blur-xl border border-white/[0.07] rounded-full px-4 py-2">
             <img src="/logo.png" alt="Stellio" className="h-7 w-auto block" />
           </Link>
 
@@ -88,7 +91,7 @@ export default function Navbar() {
           {/* Mobile Toggle */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden w-10 h-10 flex items-center justify-center rounded-full bg-[#0E0E0E]/75 backdrop-blur-xl border border-white/[0.07] text-[#FAFAFA]"
+            className="md:hidden w-10 h-10 flex items-center justify-center rounded-full bg-[#0E0E0E] backdrop-blur-xl border border-white/[0.07] text-[#FAFAFA]"
             aria-label="Toggle menu"
           >
             <motion.div

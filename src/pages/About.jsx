@@ -8,7 +8,7 @@ import { WebPageSchema, BreadcrumbSchema } from '../components/JsonLd'
 const creds = [
   { icon: 'rocket', title: 'BlockChat', desc: 'Founded & Acquired by Zapme.' },
   { icon: 'award', title: 'Crypto Knights S2 (Amazon Prime)', desc: 'Zapme is featured on Crypto Knights.' },
-  { icon: 'zap', title: 'ArcLink', desc: 'Autonomous AI Agent Deployment.' },
+  { icon: 'zap', title: 'Bijou', desc: 'Autonomous AI Agent Deployment.' },
   { icon: 'star', title: '75+ Reviews', desc: '5-Star Average' },
   { icon: 'map-pin', title: 'Brisbane, Australia', desc: 'Based, Global Reach' },
   { icon: 'cpu', title: 'Web3 + AI', desc: 'Next-Gen Tech Focus and Bitcoin Maxi' },

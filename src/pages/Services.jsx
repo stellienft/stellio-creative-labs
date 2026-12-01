@@ -186,53 +186,58 @@ const websitePackages = [
   },
 ]
 
-const arclinkPackages = [
+const bijouPackages = [
   {
-    name: 'Founders',
-    price: '$149',
-    unit: '/mo',
-    timeline: 'Limited - 100 spots',
-    desc: 'Your first autonomous agent. Raven command layer, core integrations, and locked-in founder pricing forever.',
+    name: 'Basic',
+    price: '$20',
+    unit: 'USD/mo',
+    timeline: 'or $16/mo billed yearly',
+    desc: 'For trying one agent on your own. Your own private Bijou workspace, always on.',
     features: [
-      'Single agent + ArcLink systems',
-      'Raven command layer (Telegram & Discord)',
-      'Core integrations (Notion, GitHub, webhooks, APIs)',
-      'Basic memory & persistence',
-      'Locked-in founder rate forever',
+      '1 agent, 1 channel',
+      '$2 of AI usage every month',
+      'Routines run while you are away',
+      'Bring your own model',
+      '2 GB memory, 2 GB storage',
     ],
-    cta: 'Claim Founder Price',
+    cta: 'Start Free Trial',
+    ctaHref: 'https://bijouagent.xyz',
     ctaStyle: 'secondary',
   },
   {
-    name: 'Sovereign',
-    price: '$199',
-    unit: '/mo',
-    timeline: 'per month',
-    desc: 'Full autonomous agent with complete memory and persistence. The standard ArcLink experience.',
+    name: 'Plus',
+    price: '$39',
+    unit: 'USD/mo',
+    timeline: 'or $31/mo billed yearly',
+    desc: 'For a small team with a few agents. Message your agents on Telegram and WhatsApp.',
     features: [
-      'Single agent + ArcLink systems',
-      'Raven command layer (Telegram & Discord)',
-      'Core integrations (Notion, GitHub, webhooks, APIs)',
-      'Full memory & persistence',
+      '5 agents, 5 channels, 3 team seats',
+      '$5 of AI usage every month',
+      'Telegram & WhatsApp messaging',
+      '60+ app integrations (Gmail, Notion, Xero, Slack, Shopify)',
+      'Approvals before anything sends or spends',
+      '2 GB memory, 10 GB storage',
     ],
-    cta: 'Get Started',
+    cta: 'Start Free Trial',
+    ctaHref: 'https://bijouagent.xyz',
     ctaStyle: 'primary',
     popular: true,
   },
   {
-    name: 'Scale',
-    price: '$275',
-    unit: '/mo',
-    timeline: 'Most Powerful',
-    desc: 'Three agents with Federation deployment. Shared Knowledge Vault, Swarm intelligence, and priority support.',
+    name: 'Pro',
+    price: '$79',
+    unit: 'USD/mo',
+    timeline: 'or $63/mo billed yearly',
+    desc: 'For a team that runs on agents. Everything in Plus, on a bigger engine.',
     features: [
-      'Three agents + ArcLink systems',
-      'Federation Agent Deployment',
-      'Agentic Federation: Shared Knowledge Vault',
-      'Single Source of Truth + Swarm',
-      'Priority provisioning & support',
+      '20 agents, 15 channels, 10 team seats',
+      '$10 of AI usage every month',
+      'Everything in Plus, bigger engine',
+      '4 GB memory, 25 GB storage',
+      'Extra team seats $5/mo each',
     ],
-    cta: 'Get Started',
+    cta: 'Start Free Trial',
+    ctaHref: 'https://bijouagent.xyz',
     ctaStyle: 'secondary',
   },
 ]
@@ -267,7 +272,8 @@ function PackageCard({ pkg, index }) {
           ))}
         </ul>
         <Link
-          to="/contact"
+          to={pkg.ctaHref || '/contact'}
+          {...(pkg.ctaHref ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           className={`block w-full text-center py-3 rounded-xl text-[0.85rem] font-600 transition-all duration-300 ${
             pkg.ctaStyle === 'primary'
               ? 'bg-[#FB5005] text-white hover:bg-[#E55A1F] hover:shadow-[0_0_20px_rgba(251,80,5,0.2)]'
@@ -327,7 +333,7 @@ export default function Services() {
             { label: 'Branding', href: '#branding' },
             { label: 'Landing Pages', href: '#landing-pages' },
             { label: 'Websites', href: '#websites' },
-            { label: 'ArcLink AI', href: '#arclink' },
+            { label: 'Bijou AI', href: '#bijou' },
           ].map((item) => (
             <a
               key={item.label}
@@ -367,26 +373,33 @@ export default function Services() {
         packages={websitePackages}
       />
 
-      {/* ArcLink */}
-      <section id="arclink" className="py-[100px] bg-[#0E0E0E] border-y border-white/[0.07]">
+      {/* Bijou */}
+      <section id="bijou" className="py-[100px] bg-[#0E0E0E] border-y border-white/[0.07]">
         <div className="max-w-[1160px] mx-auto px-6">
           <AnimatedSection>
             <SecHead
               tag="AI Powered"
-              title={<>ArcLink <Em>AI Agents.</Em></>}
-              sub="Autonomous agents that handle research, data movement, status updates, and scheduled tasks. No setup fees. No contracts. Cancel anytime."
+              title={<>Bijou <Em>AI Agents.</Em></>}
+              sub="Your own private app where you and your agents work side by side in channels. 60+ app integrations, approvals before anything sends or spends, routines that run while you sleep. 7 days free on any plan."
             />
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
-            {arclinkPackages.map((pkg, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            {bijouPackages.map((pkg, i) => (
               <PackageCard key={pkg.name} pkg={pkg} index={i} />
             ))}
           </div>
 
+          <AnimatedSection delay={0.1} className="text-center mb-10">
+            <p className="text-[0.85rem] text-[#71717A] leading-relaxed">
+              Need more room? <span className="text-[#A1A1AA]">Max</span> is $299/mo for 50 agents, 25 channels and its own 4 CPUs.
+              Done-for-you setup is $799 once, or Bijou Managed is $149/mo. Prices in USD, cancel any time.
+            </p>
+          </AnimatedSection>
+
           <AnimatedSection delay={0.2} className="text-center">
-            <BtnGhost to="/ai-audit">
-              See Full ArcLink Details
+            <BtnGhost href="https://bijouagent.xyz/#pricing">
+              See Full Bijou Details
             </BtnGhost>
           </AnimatedSection>
         </div>
