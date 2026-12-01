@@ -62,6 +62,19 @@ header('Strict-Transport-Security: max-age=31536000');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 header('Referrer-Policy: strict-origin-when-cross-origin');
+// CSP in Report-Only: collects violations at /csp-report.php without blocking.
+// Promote to enforcing (same value, drop -Report-Only) once the log is quiet.
+$csp = "default-src 'self'; "
+     . "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com; "
+     . "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com https://api.fontshare.com; "
+     . "font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com https://cdn.fontshare.com; "
+     . "img-src 'self' data: blob: https:; "
+     . "media-src 'self' https: blob:; "
+     . "connect-src 'self' https://cuakekfosklppjqucihu.supabase.co wss://cuakekfosklppjqucihu.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; "
+     . "frame-src https://www.googletagmanager.com; "
+     . "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; "
+     . "upgrade-insecure-requests; report-uri /csp-report.php";
+header('Content-Security-Policy-Report-Only: ' . $csp);
 // Cache the SPA shell briefly so repeat hits are instant; short enough to pick up deploys
 header('Cache-Control: public, max-age=60');
 
