@@ -60,7 +60,7 @@ export default function Blog() {
                           src={post.cover_image}
                           srcSet={
                             post.cover_image.includes('/assets/blog/')
-                              ? `${post.cover_image.replace('/assets/blog/', '/assets/blog/card/')} 800w, ${post.cover_image} 1600w`
+                              ? `${post.cover_image.replace('/assets/blog/', '/assets/blog/card800/')} 800w, ${post.cover_image} 1600w`
                               : undefined
                           }
                           sizes="(min-width: 768px) 50vw, 100vw"
