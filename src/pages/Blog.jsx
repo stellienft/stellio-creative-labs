@@ -58,6 +58,12 @@ export default function Blog() {
                       {post.cover_image ? (
                         <img
                           src={post.cover_image}
+                          srcSet={
+                            post.cover_image.includes('/assets/blog/')
+                              ? `${post.cover_image.replace('/assets/blog/', '/assets/blog/card/')} 800w, ${post.cover_image} 1600w`
+                              : undefined
+                          }
+                          sizes="(min-width: 768px) 50vw, 100vw"
                           alt={post.title}
                           loading="lazy"
                           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
